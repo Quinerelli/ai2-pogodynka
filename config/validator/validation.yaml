@@ -1,0 +1,62 @@
+App\Entity\Location:
+    properties:
+        city:
+            - NotBlank: { message: 'City name cannot be empty.', groups: ['create', 'edit'] }
+            - Length:
+                  min: 2
+                  max: 255
+                  groups: ['create', 'edit']
+
+        country:
+            - NotBlank: { message: 'Country cannot be empty.', groups: ['create', 'edit'] }
+            - Length:
+                  min: 2
+                  max: 2
+                  groups: ['create', 'edit']
+            - Choice:
+                  choices: ['PL', 'DE', 'FR', 'ES', 'IT', 'GB', 'US']
+                  groups: ['create', 'edit']
+
+        latitude:
+            - NotNull: { message: 'Latitude is required.', groups: ['create', 'edit'] }
+            - Range:
+                  min: -90
+                  max: 90
+                  groups: ['create', 'edit']
+
+        longitude:
+            - NotNull: { message: 'Longitude is required.', groups: ['create', 'edit'] }
+            - Range:
+                  min: -180
+                  max: 180
+                  groups: ['create', 'edit']
+
+
+
+App\Entity\Measurement:
+    properties:
+        date:
+            - NotBlank: { groups: ['create', 'edit'] }
+
+        time:
+            - NotBlank: { groups: ['create', 'edit'] }
+
+        celsius:
+            - NotBlank: { groups: ['create', 'edit'] }
+            - Range: { min: -50, max: 60, groups: ['create', 'edit'] }
+
+        wind_speed:
+            - NotNull: { groups: ['create', 'edit'] }
+            - Range: { min: 0, max: 200, groups: ['create', 'edit'] }
+
+        pressure:
+            - NotNull: { groups: ['create', 'edit'] }
+            - Range: { min: 800, max: 1100, groups: ['create', 'edit'] }
+
+        humidity:
+            - NotNull: { groups: ['create', 'edit'] }
+            - Range: { min: 0, max: 100, groups: ['create', 'edit'] }
+
+        precipitation:
+            - NotNull: { groups: ['create', 'edit'] }
+            - Range: { min: 0, max: 500, groups: ['create', 'edit'] }
